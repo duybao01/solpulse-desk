@@ -22,6 +22,19 @@ Most crypto dashboards dump raw price tables and leave readers to guess what mat
 
 ---
 
+## Live Screenshots
+
+### 1. Corporate SOL Treasury Risk & Cost-Basis Underwater Stress Monitor (`24 Firms · 18.82M SOL · HHI 2645`)
+![SolPulse Desk Corporate SOL Treasury Risk](screenshots/01-solpulse-treasury.png)
+
+### 2. Solana 7-Day Narrative Rotation & DEX Launchpad Survival Study
+![SolPulse Desk 7D Narrative Rotation & DEX Survival](screenshots/02-solpulse-narratives.png)
+
+### 3. Live Embeddable SVG Charts, Auto-Written X Thread Studio & SHA-256 Solana Mainnet Blink Provenance
+![SolPulse Desk Embeddable SVG Charts & Research Studio](screenshots/03-solpulse-embeds-studio.png)
+
+---
+
 ## Drop-In Live Embed Examples
 
 Embed anywhere with a single tag (auto-updates live from CoinGecko Analyst Pro + Solana Mainnet RPC):
