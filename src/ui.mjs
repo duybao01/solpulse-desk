@@ -173,7 +173,8 @@ export function renderHomeHtml({ origin = "", apiTier = "coingecko-pro" } = {}) 
       <div class="badges">
         <span class="pill green"><span class="dot"></span> ${tierLabel}</span>
         <span class="pill sky" id="badge-epoch">Solana Mainnet: Syncing...</span>
-        <a class="pill" href="https://www.coingecko.com" target="_blank" rel="noopener" style="text-decoration:none;color:#a3e635">Data provided by CoinGecko ↗</a>
+        <a class="pill" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener" style="text-decoration:none;color:#a3e635">Powered by CoinGecko API ↗</a>
+        <button class="btn primary" id="btn-connect-wallet">Connect Phantom / Solflare</button>
       </div>
     </header>
 
@@ -296,9 +297,29 @@ export function renderHomeHtml({ origin = "", apiTier = "coingecko-pro" } = {}) 
             <strong style="font-size:12.5px">Live Embed #2: 7D Solana Narrative Rotation SVG</strong>
             <button class="btn" data-copy-embed="narratives">Copy &lt;img&gt; Tag</button>
           </div>
-          <img id="img-embed-narratives" src="/embed/narratives.svg" alt="Solana 7D Narrative Rotation — Data provided by CoinGecko" />
+          <img id="img-embed-narratives" src="/embed/narratives.svg" alt="Solana 7D Narrative Rotation — Powered by CoinGecko API" />
           <div class="code-box" id="code-embed-narratives"></div>
         </div>
+      </div>
+
+      <div class="subcard embed-frame" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <strong style="font-size:13px">Live Embed #3: Custom Any-Token CoinGecko 7D Sparkline SVG Generator</strong>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <select id="custom-token-id" style="background:#070b14;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:6px 10px;font-size:12px">
+              <option value="solana">Solana (solana)</option>
+              <option value="jupiter-exchange-solana">Jupiter (jupiter-exchange-solana)</option>
+              <option value="jito-governance-token">Jito (jito-governance-token)</option>
+              <option value="raydium">Raydium (raydium)</option>
+              <option value="bonk">Bonk (bonk)</option>
+              <option value="pyth-network">Pyth Network (pyth-network)</option>
+            </select>
+            <button class="btn primary" id="btn-gen-token-svg">Load Live Token SVG</button>
+            <button class="btn" id="btn-copy-token-svg">Copy &lt;img&gt; Tag</button>
+          </div>
+        </div>
+        <img id="img-embed-token" src="/embed/token.svg?id=solana" alt="Custom Token Editorial Card — Powered by CoinGecko API" style="max-width:760px" />
+        <div class="code-box" id="code-embed-token">&lt;img src="${origin}/embed/token.svg?id=solana" alt="Solana Live Card — Powered by CoinGecko API" /&gt;</div>
       </div>
 
       <div class="two-col">
@@ -593,6 +614,31 @@ export function renderHomeHtml({ origin = "", apiTier = "coingecko-pro" } = {}) 
         setTimeout(() => { btn.textContent = "Copy <img> Tag"; }, 1200);
       });
       $("btn-attest-blink").addEventListener("click", simulateDigestBlink);
+      $("btn-gen-token-svg").addEventListener("click", () => {
+        const cid = $("custom-token-id").value;
+        const src = "/embed/token.svg?id=" + encodeURIComponent(cid);
+        $("img-embed-token").src = src;
+        $("code-embed-token").textContent = '<img src="' + location.origin + src + '" alt="' + cid + ' Live Card — Powered by CoinGecko API" />';
+      });
+      $("btn-copy-token-svg").addEventListener("click", () => {
+        navigator.clipboard?.writeText($("code-embed-token").textContent || "");
+        $("btn-copy-token-svg").textContent = "Copied!";
+        setTimeout(() => { $("btn-copy-token-svg").textContent = "Copy <img> Tag"; }, 1200);
+      });
+      $("btn-connect-wallet").addEventListener("click", async () => {
+        const provider = window.phantom?.solana?.isPhantom ? window.phantom.solana : window.solflare?.isSolflare ? window.solflare : window.solana;
+        if (!provider) { alert("No Phantom / Solflare wallet detected — click 'Simulate Mainnet Memo' below to test SHA-256 Blink provenance without a wallet."); return; }
+        try {
+          const resp = await provider.connect();
+          const pk = resp.publicKey.toString();
+          $("btn-connect-wallet").textContent = "Wallet: " + pk.slice(0, 4) + "..." + pk.slice(-4);
+          const r = await fetch("/api/actions/simulate?account=" + encodeURIComponent(pk));
+          const d = await r.json();
+          $("blink-log").textContent = "Wallet Verified (" + pk + ") | SHA-256: " + d.digestSha256 + " | Mainnet Sim: " + (d.ok ? "PASS (err: null)" : "ERR");
+        } catch (err) {
+          alert("Wallet connection cancelled: " + (err?.message || err));
+        }
+      });
 
       boot().catch((err) => {
         $("treasury-insight-banner").textContent = "Load error: " + err.message;

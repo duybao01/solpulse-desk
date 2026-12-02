@@ -172,3 +172,29 @@ export async function fetchAllCoinGeckoPulseData(env = {}) {
     trendingPools: normalizeOnchainPools(trendingPoolsRes.data),
   };
 }
+
+/**
+ * Fetch any single CoinGecko token with live 7-day sparkline for dynamic `/embed/token.svg?id=...` cards.
+ */
+export async function fetchSingleCoinSparkline(coinId = "solana", env = {}) {
+  const cleanId = String(coinId || "solana").trim().toLowerCase().replace(/[^a-z0-9-]/g, "") || "solana";
+  const res = await fetchV3(
+    `/coins/markets?vs_currency=usd&ids=${encodeURIComponent(cleanId)}&sparkline=true&price_change_percentage=24h,7d`,
+    env,
+    120000
+  );
+  const item = Array.isArray(res.data) && res.data[0] ? res.data[0] : null;
+  if (!item) throw new Error(`CoinGecko coin not found: ${cleanId}`);
+  return {
+    source: res.source,
+    id: item.id,
+    symbol: String(item.symbol || "").toUpperCase(),
+    name: item.name || cleanId,
+    priceUsd: Number(item.current_price || 0),
+    marketCapUsd: Number(item.market_cap || 0),
+    volume24hUsd: Number(item.total_volume || 0),
+    change24hPct: Number(item.price_change_percentage_24h || 0),
+    change7dPct: Number(item.price_change_percentage_7d_in_currency || 0),
+    sparkline7d: item.sparkline_in_7d?.price || [],
+  };
+}

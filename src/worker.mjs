@@ -3,8 +3,8 @@
  */
 
 import { buildFullSolanaPulse, buildDigestMemoText, buildVerifiedDigestAttestationTx } from "./engine.mjs";
-import { renderTreasuryEmbedSvg, renderNarrativesEmbedSvg, renderPulseEmbedSvg } from "./embeds.mjs";
-import { getApiTier } from "./coingecko.mjs";
+import { renderTreasuryEmbedSvg, renderNarrativesEmbedSvg, renderPulseEmbedSvg, renderTokenCardEmbedSvg } from "./embeds.mjs";
+import { getApiTier, fetchSingleCoinSparkline } from "./coingecko.mjs";
 import { isValidSolanaAddress } from "./solana.mjs";
 import { renderHomeHtml } from "./ui.mjs";
 
@@ -63,12 +63,18 @@ export default {
         return jsonRes({
           ok: true,
           service: "solpulse-desk",
-          version: "1.0.0",
+          version: "2.0.0",
           apiTier: getApiTier(env),
-          attribution: "Data provided by CoinGecko",
-          embeds: ["/embed/treasury.svg", "/embed/narratives.svg", "/embed/pulse.svg"],
+          attribution: "Powered by CoinGecko API (https://www.coingecko.com/en/api)",
+          embeds: ["/embed/treasury.svg", "/embed/narratives.svg", "/embed/pulse.svg", "/embed/token.svg?id=solana"],
           timestamp: new Date().toISOString(),
         });
+      }
+
+      if (path === "/embed/token.svg") {
+        const coinId = url.searchParams.get("id") || "solana";
+        const coin = await fetchSingleCoinSparkline(coinId, env);
+        return svgRes(renderTokenCardEmbedSvg(coin, new Date().toISOString()));
       }
 
       if (path === "/api/pulse") {

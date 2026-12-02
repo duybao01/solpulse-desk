@@ -171,3 +171,43 @@ export function renderPulseEmbedSvg({ narratives, treasury, solanaNet, updatedAt
   <text x="${W - 28}" y="${H - 18}" text-anchor="end" fill="#a3e635" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">Data provided by CoinGecko</text>
 </svg>`;
 }
+
+/**
+ * Dynamic Editorial Token Sparkline SVG Card (`/embed/token.svg?id=solana` or any CoinGecko coin ID).
+ */
+export function renderTokenCardEmbedSvg(coin, updatedAt = new Date().toISOString()) {
+  const W = 760;
+  const H = 260;
+  const pts = (coin.sparkline7d || []).filter((n) => Number.isFinite(Number(n)));
+  const color = coin.change7dPct >= 0 ? "#10b981" : "#f43f5e";
+  let polyline = "";
+  if (pts.length >= 2) {
+    const min = Math.min(...pts);
+    const max = Math.max(...pts);
+    const span = Math.max(1e-9, max - min);
+    const step = Math.max(1, Math.floor(pts.length / 60));
+    const coords = [];
+    for (let i = 0; i < pts.length; i += step) {
+      const x = 360 + (i / (pts.length - 1)) * 368;
+      const y = 188 - ((pts[i] - min) / span) * 112;
+      coords.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+    }
+    polyline = `<polyline fill="none" stroke="${color}" stroke-width="3" points="${coords.join(" ")}" />`;
+  }
+  const pxFmt = coin.priceUsd >= 1 ? `$${coin.priceUsd.toLocaleString("en-US", { maximumFractionDigits: 2 })}` : `$${coin.priceUsd.toPrecision(4)}`;
+  const fmtBig = (v) => (v >= 1e9 ? `$${(v / 1e9).toFixed(2)}B` : v >= 1e6 ? `$${(v / 1e6).toFixed(1)}M` : `$${Math.round(v).toLocaleString("en-US")}`);
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <rect width="${W}" height="${H}" rx="18" fill="#070b14" stroke="#1e293b" stroke-width="2" />
+  <text x="28" y="42" fill="#38bdf8" font-size="13" font-weight="800" font-family="system-ui,sans-serif">SOLPULSE DESK · LIVE COINGECKO EDITORIAL CARD</text>
+  <text x="28" y="84" fill="#f8fafc" font-size="30" font-weight="900" font-family="system-ui,sans-serif">${esc(coin.name)} (${esc(coin.symbol)})</text>
+  <text x="28" y="132" fill="#10b981" font-size="36" font-weight="900" font-family="monospace">${esc(pxFmt)}</text>
+  <text x="28" y="166" fill="${coin.change24hPct >= 0 ? "#4ade80" : "#fb7185"}" font-size="14" font-weight="700" font-family="system-ui,sans-serif">24h: ${coin.change24hPct >= 0 ? "+" : ""}${coin.change24hPct.toFixed(2)}%   ·   7d: ${coin.change7dPct >= 0 ? "+" : ""}${coin.change7dPct.toFixed(2)}%</text>
+  <text x="28" y="196" fill="#94a3b8" font-size="13" font-family="system-ui,sans-serif">Market Cap: ${esc(fmtBig(coin.marketCapUsd))}   ·   24h Vol: ${esc(fmtBig(coin.volume24hUsd))}</text>
+  <rect x="350" y="64" width="386" height="136" rx="12" fill="#0d1425" stroke="#1e293b" />
+  <text x="364" y="84" fill="#64748b" font-size="11" font-weight="700" font-family="monospace">7-DAY LIVE COINGECKO SPARKLINE</text>
+  ${polyline}
+  <text x="28" y="${H - 18}" fill="#67e8f9" font-size="11.5" font-weight="700" font-family="monospace">solpulse-desk · /embed/token.svg?id=${esc(coin.id)} · ${esc(String(updatedAt).slice(0, 16).replace("T", " "))} UTC</text>
+  <text x="${W - 28}" y="${H - 18}" text-anchor="end" fill="#a3e635" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">Data provided by CoinGecko</text>
+</svg>`;
+}
