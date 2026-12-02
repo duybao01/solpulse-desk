@@ -4,7 +4,7 @@
 
 import { buildFullSolanaPulse, buildDigestMemoText, buildVerifiedDigestAttestationTx } from "./engine.mjs";
 import { renderTreasuryEmbedSvg, renderNarrativesEmbedSvg, renderPulseEmbedSvg, renderTokenCardEmbedSvg } from "./embeds.mjs";
-import { getApiTier, fetchSingleCoinSparkline } from "./coingecko.mjs";
+import { getApiTier, fetchSingleCoinSparkline, fetchGlobalTrendingMindshare } from "./coingecko.mjs";
 import { isValidSolanaAddress } from "./solana.mjs";
 import { renderHomeHtml } from "./ui.mjs";
 
@@ -63,11 +63,41 @@ export default {
         return jsonRes({
           ok: true,
           service: "solpulse-desk",
-          version: "2.0.0",
+          version: "3.0.0",
           apiTier: getApiTier(env),
           attribution: "Powered by CoinGecko API (https://www.coingecko.com/en/api)",
           embeds: ["/embed/treasury.svg", "/embed/narratives.svg", "/embed/pulse.svg", "/embed/token.svg?id=solana"],
+          feeds: ["/api/brief.md", "/feed.xml", "/api/mindshare"],
           timestamp: new Date().toISOString(),
+        });
+      }
+
+      if (path === "/api/mindshare") {
+        return jsonRes(await fetchGlobalTrendingMindshare(env));
+      }
+
+      if (path === "/feed.xml") {
+        const pulse = await buildFullSolanaPulse({ origin: url.origin, env });
+        const escXml = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>SolPulse Desk — Live Solana Treasury, Narrative &amp; DEX Intelligence</title>
+    <link>${escXml(url.origin)}</link>
+    <description>Automated daily Solana data journalism powered by CoinGecko API and Solana Mainnet RPC.</description>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+    <item>
+      <title>Solana Daily Pulse (${escXml(pulse.editorial.date)}) — ${pulse.treasury.companyCount} Public SOL Treasuries · Leader: ${escXml(pulse.narratives.leader?.label || "Solana")}</title>
+      <link>${escXml(url.origin)}/api/brief.md</link>
+      <guid isPermaLink="false">solpulse-${escXml(pulse.digestShortHash)}</guid>
+      <pubDate>${new Date().toUTCString()}</pubDate>
+      <description>${escXml(pulse.editorial.markdownBrief.slice(0, 1400))}</description>
+    </item>
+  </channel>
+</rss>`;
+        return new Response(rss, {
+          status: 200,
+          headers: { "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "public, max-age=300", ...CORS_HEADERS },
         });
       }
 

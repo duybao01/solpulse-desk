@@ -198,3 +198,32 @@ export async function fetchSingleCoinSparkline(coinId = "solana", env = {}) {
     sparkline7d: item.sparkline_in_7d?.price || [],
   };
 }
+
+/**
+ * Fetch CoinGecko Global `/search/trending` to measure Solana's real-time share of Global Crypto Mindshare.
+ */
+export async function fetchGlobalTrendingMindshare(env = {}) {
+  const res = await fetchV3("/search/trending", env, 180000);
+  const coins = (res.data?.coins || []).map((c) => c?.item || {}).filter((x) => x.id);
+  const solanaHints = /sol|jup|bonk|wif|ray|jito|pyth|pump|orca|drift|render|helium|pengu|fart|popcat|mew/i;
+  const enriched = coins.map((c) => {
+    const isSolana = solanaHints.test(`${c.id} ${c.symbol} ${c.name}`);
+    return {
+      id: c.id,
+      symbol: String(c.symbol || "").toUpperCase(),
+      name: c.name,
+      marketCapRank: c.market_cap_rank || null,
+      score: c.score ?? null,
+      isSolanaEcosystem: isSolana,
+    };
+  });
+  const solCount = enriched.filter((c) => c.isSolanaEcosystem).length;
+  return {
+    source: res.source,
+    totalTrendingCoins: enriched.length,
+    solanaTrendingCount: solCount,
+    solanaMindsharePct: enriched.length ? Number(((solCount / enriched.length) * 100).toFixed(1)) : 0,
+    trendingCoins: enriched.slice(0, 15),
+    attribution: "Data provided by CoinGecko",
+  };
+}

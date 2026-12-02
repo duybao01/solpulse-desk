@@ -279,9 +279,13 @@ export function renderHomeHtml({ origin = "", apiTier = "coingecko-pro" } = {}) 
           <button class="btn active" id="btn-tab-thread">5-Post X Thread</button>
           <button class="btn" id="btn-tab-md">Newsletter Markdown</button>
           <button class="btn primary" id="btn-copy-story">Copy Active Story</button>
+          <button class="btn" id="btn-copy-newsletter">Copy Substack/Ghost HTML</button>
           <button class="btn" id="btn-dl-md">Download .md</button>
+          <a class="btn" href="/feed.xml" target="_blank" rel="noopener" style="text-decoration:none">RSS 2.0 Feed ↗</a>
         </div>
       </div>
+
+      <div class="alert-banner" id="mindshare-banner" style="margin-bottom:14px">Loading live CoinGecko Global /search/trending Solana Mindshare Meter...</div>
 
       <div class="embed-grid">
         <div class="subcard embed-frame">
@@ -594,6 +598,25 @@ export function renderHomeHtml({ origin = "", apiTier = "coingecko-pro" } = {}) 
       $("btn-copy-story").addEventListener("click", () => {
         navigator.clipboard?.writeText($("story-box").textContent || "");
       });
+      $("btn-copy-newsletter").addEventListener("click", () => {
+        if (!state.pulse) return;
+        const html = "<h2>SolPulse Desk — Solana Data Brief (" + state.pulse.editorial.date + ")</h2>\\n" +
+          '<p><img src="' + location.origin + '/embed/treasury.svg" alt="Solana Corporate Treasury Risk — Data provided by CoinGecko" /></p>\\n' +
+          '<p><img src="' + location.origin + '/embed/narratives.svg" alt="Solana 7D Narrative Rotation — Data provided by CoinGecko" /></p>\\n' +
+          "<pre>" + state.pulse.editorial.markdownBrief + "</pre>\\n" +
+          '<p><em>Data provided by <a href="https://www.coingecko.com/en/api">CoinGecko API</a> · Provenance SHA-256: ' + state.pulse.digestShortHash + "</em></p>";
+        navigator.clipboard?.writeText(html);
+        $("btn-copy-newsletter").textContent = "Copied HTML!";
+        setTimeout(() => { $("btn-copy-newsletter").textContent = "Copy Substack/Ghost HTML"; }, 1500);
+      });
+      fetch("/api/mindshare")
+        .then((r) => r.json())
+        .then((m) => {
+          if (!m || m.error) return;
+          const solNames = (m.trendingCoins || []).filter((c) => c.isSolanaEcosystem).map((c) => c.symbol).join(", ") || "None in top 15";
+          $("mindshare-banner").innerHTML = "<strong>CoinGecko Global Trending Mindshare Meter:</strong> Solana ecosystem holds <strong>" + m.solanaMindsharePct + "%</strong> (" + m.solanaTrendingCount + "/" + m.totalTrendingCoins + " global trending coins right now: <code>" + esc(solNames) + "</code>) · Live RSS: <a href='/feed.xml' target='_blank'>/feed.xml</a>";
+        })
+        .catch(() => {});
       $("btn-dl-md").addEventListener("click", () => {
         if (!state.pulse) return;
         const blob = new Blob([state.pulse.editorial.markdownBrief], { type: "text/markdown" });
