@@ -1,0 +1,25 @@
+{
+  "name": "solpulse-desk",
+  "version": "1.0.0",
+  "description": "Solana Corporate Treasury Risk Monitor, Narrative Rotation Studio, Launchpad Survival Study & Live Embeddable Data-Story Charts powered by CoinGecko API + Solana Mainnet RPC.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/solpulse.test.mjs",
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy"
+  },
+  "keywords": [
+    "solana",
+    "coingecko",
+    "analytics",
+    "media",
+    "treasury",
+    "narrative-rotation",
+    "embeddable-charts",
+    "svg",
+    "blinks",
+    "cloudflare-workers"
+  ],
+  "author": "TrustLens Labs (@duybao01_dev)",
+  "license": "MIT"
+}
