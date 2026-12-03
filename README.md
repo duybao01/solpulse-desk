@@ -1,24 +1,24 @@
-# SolPulse Desk v4.0
+# SolPulse Desk v6.0 APEX
 
-> **Solana Corporate Treasury Stress Monitor, CoinGecko Global Trending Mindshare Meter, 7D Narrative Rotation Studio, RSS 2.0 Feed & Live Embeddable Any-Token SVG CDN**
-> Built from scratch on **December 2, 2026** for **Long Tail: A CoinGecko API Hackathon on Solana (Track: Analytics, Data & Media)**.
+> **Editorial-Grade Solana Research Portal — Live 6-Sector Rotation Heatmap, Corporate SOL Treasury Stress Monitor (`24` Firms), Automated Substack/X Thread Studio, RSS 2.0 Feed & Live Embeddable SVG CDN**
+> Built for **Long Tail: A CoinGecko API Hackathon on Solana (Track: Analytics, Data & Media)**.
 
 [![SolPulse Desk CI](https://github.com/duybao01/solpulse-desk/actions/workflows/ci.yml/badge.svg)](https://github.com/duybao01/solpulse-desk/actions/workflows/ci.yml)
 [![Live Cloudflare Worker](https://img.shields.io/badge/Live_Demo-Cloudflare_Workers-F38020?logo=cloudflare)](https://solpulse-desk.tranduybaocloud2026.workers.dev)
 [![Try Solana Blink](https://img.shields.io/badge/Solana_Blink-dial.to_Preview-9945FF)](https://dial.to/?action=solana-action:https%3A%2F%2Fsolpulse-desk.tranduybaocloud2026.workers.dev%2Fapi%2Factions%2Fattest-digest)
-[![Demo Video](https://img.shields.io/badge/Video_Demo-YouTube_1080p_(2:39)-FF0000?logo=youtube)](https://youtu.be/8ZL6lxOdTiU)
+[![Demo Video](https://img.shields.io/badge/Video_Demo-YouTube_1080p_%282:39%29-FF0000?logo=youtube)](https://youtu.be/8ZL6lxOdTiU)
 [![Live Embed SVG](https://img.shields.io/badge/Embeddable_Charts-Live_SVG_CDN-38bdf8)](https://solpulse-desk.tranduybaocloud2026.workers.dev/embed/token.svg?id=solana)
-[![Live RSS 2.0](https://img.shields.io/badge/Syndication-RSS_2.0_Feed-f59e0b)](https://solpulse-desk.tranduybaocloud2026.workers.dev/feed.xml)
+[![Live RSS 2.0](https://img.shields.io/badge/Syndication-RSS_2.0_Feed-b45309)](https://solpulse-desk.tranduybaocloud2026.workers.dev/feed.xml)
+[![Solana Blinks](https://img.shields.io/badge/Solana_Blinks-v2.1.3_Mainnet_Verified-047857)](https://solpulse-desk.tranduybaocloud2026.workers.dev/actions.json)
+[![Data by CoinGecko](https://img.shields.io/badge/Data_Provided_By-CoinGecko-8DC63F)](https://www.coingecko.com)
 
-![SolPulse Desk v4.0 — Solana Treasury Stress, Mindshare Meter & Live Embeddable Data Studio](screenshots/solpulse-v4-dashboard.png)
+![SolPulse Desk v6.0 APEX — Ivory-Gold Editorial Portal, Sector Rotation Heatmap & Corporate SOL Treasuries](screenshots/solpulse-v6-dashboard.png)
 
 > **Live Dynamic Any-Token Sparkline Rendered Direct From Our Cloudflare Edge SVG CDN (`/embed/token.svg?id=solana`):**
 >
 > ![Live SOL 7D Sparkline Powered by CoinGecko API](https://solpulse-desk.tranduybaocloud2026.workers.dev/embed/token.svg?id=solana)
-[![Solana Blinks](https://img.shields.io/badge/Solana_Blinks-v2.1.3_Mainnet_Verified-14F195)](https://solpulse-desk.tranduybaocloud2026.workers.dev/actions.json)
-[![Data by CoinGecko](https://img.shields.io/badge/Data_Provided_By-CoinGecko-8DC63F)](https://www.coingecko.com)
 
-**Demo Video (1080p, 2:39 narrated walkthrough):** https://youtu.be/8ZL6lxOdTiU
+**Live Research Portal:** https://solpulse-desk.tranduybaocloud2026.workers.dev · **Demo Video (1080p):** https://youtu.be/8ZL6lxOdTiU
 
 ---
 
