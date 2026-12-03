@@ -16,148 +16,164 @@ export function renderHomeHtml({ origin = "", apiTier = "coingecko-pro" } = {}) 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SolPulse Desk — Solana Corporate Treasury Risk, Narrative Rotation & Live Embed Studio</title>
+  <title>SolPulse Desk v6.0 APEX — Financial Times / Messari-Grade Solana Data Journalism &amp; Sector Heatmap</title>
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <style>
     :root {
-      --bg: #060a13;
-      --panel: #0d1526;
-      --panel-2: #121c33;
-      --border: #1e2d4a;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --sky: #38bdf8;
-      --emerald: #10b981;
-      --amber: #f59e0b;
-      --rose: #f43f5e;
-      --violet: #a78bfa;
+      --bg: #f8f4ec;
+      --panel: #ffffff;
+      --panel-2: #fdfbf7;
+      --border: #dfd6c7;
+      --text: #111827;
+      --muted: #57534e;
+      --sky: #1d4ed8;
+      --emerald: #047857;
+      --amber: #b45309;
+      --rose: #be123c;
+      --violet: #6d28d9;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      --serif: Georgia, "Times New Roman", Cambria, serif;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: radial-gradient(circle at 82% 0%, #171e3f 0%, var(--bg) 52%);
+      background: var(--bg);
       color: var(--text);
       font-family: var(--sans);
       line-height: 1.5;
       min-height: 100vh;
+      font-variant-numeric: tabular-nums;
     }
     .wrap { max-width: 1360px; margin: 0 auto; padding: 18px 20px 44px; }
     .masthead {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+      gap: 12px; padding-bottom: 14px; border-top: 4px solid #111827; border-bottom: 2px solid #b45309;
+      padding-top: 14px;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .logo {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: linear-gradient(135deg, #38bdf8, #10b981);
-      display: grid; place-items: center; font-weight: 900; color: #05111b; font-size: 18px;
-      box-shadow: 0 0 24px rgba(56,189,248,0.28);
+      width: 44px; height: 44px; border-radius: 6px;
+      background: #111827; border: 2px solid #b45309;
+      display: grid; place-items: center; font-weight: 900; color: #f8f4ec; font-size: 18px; font-family: var(--serif);
     }
-    .brand h1 { margin: 0; font-size: 21px; letter-spacing: -0.02em; }
-    .brand .sub { font-size: 12px; color: var(--muted); }
+    .brand h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; font-family: var(--serif); color: #111827; display: flex; align-items: center; gap: 10px; }
+    .brand .sub { font-size: 12.5px; color: var(--muted); }
     .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
-      border-radius: 999px; font-size: 11.5px; font-weight: 600;
-      border: 1px solid var(--border); background: var(--panel); color: var(--text);
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 4px; font-size: 11px; font-weight: 700; font-family: var(--mono);
+      border: 1px solid var(--border); background: #ffffff; color: #292524;
     }
-    .pill.green { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.14); color: #6ee7b7; }
-    .pill.sky { border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.14); color: #7dd3fc; }
-    .pill.amber { border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.15); color: #fcd34d; }
-    .pill.rose { border-color: rgba(244,63,94,0.45); background: rgba(244,63,94,0.15); color: #fda4af; }
+    .pill.green { border-color: #a7f3d0; background: #ecfdf5; color: #065f46; }
+    .pill.sky { border-color: #bfdbfe; background: #eff6ff; color: #1e40af; }
+    .pill.amber { border-color: #fcd34d; background: #fffbeb; color: #92400e; }
+    .pill.rose { border-color: #fecdd3; background: #fff1f2; color: #9f1239; }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
 
     .ribbon {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 10px; margin: 14px 0 16px;
     }
     .stat {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-      padding: 11px 14px;
+      background: var(--panel); border: 1px solid var(--border); border-top: 3px solid #111827; border-radius: 6px;
+      padding: 11px 14px; box-shadow: 0 2px 6px rgba(17,24,39,0.03);
     }
-    .stat .lbl { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
-    .stat .val { font-size: 20px; font-weight: 800; font-family: var(--mono); margin: 3px 0 2px; }
+    .stat .lbl { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+    .stat .val { font-size: 20px; font-weight: 800; font-family: var(--mono); margin: 3px 0 2px; color: #111827; }
     .stat .sub { font-size: 11.5px; color: var(--muted); }
-    .up { color: var(--emerald); }
-    .dn { color: var(--rose); }
+    .up { color: var(--emerald); font-weight: 700; }
+    .dn { color: var(--rose); font-weight: 700; }
     .mono { font-family: var(--mono); }
 
+    .heatmap-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px;
+    }
+    .hmtile {
+      border-radius: 8px; padding: 12px 14px; border: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .hmtile.pos { background: #ecfdf5; border-color: #6ee7b7; color: #064e3b; }
+    .hmtile.neg { background: #fff1f2; border-color: #fda4af; color: #881337; }
+    .hmtile .ht-name { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    .hmtile .ht-pct { font-size: 22px; font-weight: 900; font-family: var(--mono); margin: 4px 0 2px; }
+    .hmtile .ht-meta { font-size: 11px; font-family: var(--mono); opacity: 0.85; }
+
     .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px 18px; margin-bottom: 16px;
-      box-shadow: 0 8px 28px rgba(0,0,0,0.28);
+      background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+      padding: 18px 20px; margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(17,24,39,0.04);
     }
     .card-hd {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 12px;
+      gap: 10px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #ede6da;
     }
-    .card-hd h2 { margin: 0; font-size: 16.5px; letter-spacing: -0.01em; }
+    .card-hd h2 { margin: 0; font-size: 18px; letter-spacing: -0.015em; font-family: var(--serif); color: #111827; }
     .card-hd .hint { font-size: 12px; color: var(--muted); }
 
     .alert-banner {
-      padding: 11px 14px; border-radius: 11px; margin-bottom: 12px;
-      background: rgba(244,63,94,0.10); border: 1px solid rgba(244,63,94,0.35);
+      padding: 11px 14px; border-radius: 6px; margin-bottom: 12px;
+      background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #b45309; color: #451a03;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
       font-size: 12.5px;
     }
     .slider-bar {
       display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
-      padding: 10px 14px; background: #09101f; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 14px; background: #faf6ef; border: 1px solid var(--border); border-radius: 6px;
       margin-bottom: 12px; font-size: 12.5px;
     }
-    input[type="range"] { width: 220px; accent-color: #38bdf8; }
+    input[type="range"] { width: 220px; accent-color: #b45309; }
 
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th {
-      text-align: left; padding: 8px 10px; color: var(--muted); font-size: 10.5px;
-      text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid var(--border);
+      text-align: left; padding: 8px 10px; color: #57534e; font-size: 10.5px; background: #faf6ef;
+      text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 2px solid #dfd6c7;
     }
-    td { padding: 9px 10px; border-bottom: 1px solid rgba(30,45,74,0.55); vertical-align: middle; }
+    td { padding: 9px 10px; border-bottom: 1px solid #ede6da; vertical-align: middle; color: #1c1917; }
     .num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
     .two-col { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; }
     @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
     .subcard {
-      background: #09101f; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px;
+      background: #fdfbf7; border: 1px solid var(--border); border-radius: 7px; padding: 13px 15px;
     }
-    .subcard h3 { margin: 0 0 8px; font-size: 14px; }
+    .subcard h3 { margin: 0 0 8px; font-size: 14.5px; font-family: var(--serif); color: #111827; }
 
     .btn {
-      appearance: none; border: 1px solid var(--border); background: var(--panel-2);
-      color: var(--text); padding: 6px 11px; border-radius: 8px; font-size: 12px;
-      font-weight: 600; cursor: pointer;
+      appearance: none; border: 1px solid #cbbda7; background: #ffffff;
+      color: #1c1917; padding: 6px 11px; border-radius: 5px; font-size: 12px;
+      font-weight: 700; cursor: pointer;
     }
-    .btn:hover { border-color: var(--sky); color: #fff; }
-    .btn.primary { background: linear-gradient(135deg, #38bdf8, #10b981); border-color: transparent; color: #05111b; }
-    .btn.active { border-color: var(--sky); background: rgba(56,189,248,0.16); color: #7dd3fc; }
+    .btn:hover { border-color: #b45309; color: #92400e; background: #fffbeb; }
+    .btn.primary { background: #111827; border-color: #111827; color: #f8f4ec; }
+    .btn.primary:hover { background: #b45309; border-color: #b45309; color: #ffffff; }
+    .btn.active { border-color: #b45309; background: #fffbeb; color: #92400e; }
 
     .embed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
     @media (max-width: 960px) { .embed-grid { grid-template-columns: 1fr; } }
-    .embed-frame img { width: 100%; height: auto; border-radius: 10px; display: block; }
+    .embed-frame img { width: 100%; height: auto; border-radius: 7px; display: block; border: 1px solid var(--border); }
     .code-box {
-      margin-top: 8px; padding: 9px 11px; background: #050912; border: 1px solid var(--border);
-      border-radius: 8px; font-family: var(--mono); font-size: 11px; color: #7dd3fc;
+      margin-top: 8px; padding: 9px 11px; background: #1c1917; border: 1px solid #292524;
+      border-radius: 6px; font-family: var(--mono); font-size: 11px; color: #fde68a;
       white-space: pre-wrap; word-break: break-all;
     }
     .story-box {
-      padding: 12px 14px; background: #060b16; border: 1px solid var(--border);
-      border-radius: 10px; font-family: var(--mono); font-size: 11.8px; color: #e2e8f0;
+      padding: 12px 14px; background: #111827; border: 1px solid #1f2937;
+      border-radius: 6px; font-family: var(--mono); font-size: 11.8px; color: #f3f4f6;
       white-space: pre-wrap; max-height: 290px; overflow-y: auto; line-height: 1.52;
     }
     .log-box {
-      margin-top: 8px; padding: 10px 12px; background: #050a14; border: 1px solid var(--border);
-      border-radius: 9px; font-family: var(--mono); font-size: 11.2px; color: #6ee7b7;
+      margin-top: 8px; padding: 10px 12px; background: #111827; border: 1px solid #1f2937;
+      border-radius: 6px; font-family: var(--mono); font-size: 11.2px; color: #6ee7b7;
       white-space: pre-wrap; word-break: break-all; max-height: 170px; overflow-y: auto;
     }
     .footer {
-      margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border);
+      margin-top: 18px; padding-top: 12px; border-top: 2px solid #111827;
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
       font-size: 12px; color: var(--muted);
     }
-    .footer a { color: var(--sky); text-decoration: none; }
+    .footer a { color: #b45309; text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -166,14 +182,14 @@ export function renderHomeHtml({ origin = "", apiTier = "coingecko-pro" } = {}) 
       <div class="brand">
         <div class="logo">SP</div>
         <div>
-          <h1>SolPulse Desk</h1>
-          <div class="sub">Solana Corporate Treasury Stress Monitor, 7D Narrative Rotation, DEX Survival & Live Embeddable Data-Story Studio</div>
+          <h1>SolPulse Desk <span class="pill amber">v6.0 APEX · RESEARCH</span></h1>
+          <div class="sub">Messari / FT-Grade Solana Corporate Treasury Monitor · Live Sector Rotation Heatmap · Automated Data Journalism &amp; Embed CDN</div>
         </div>
       </div>
       <div class="badges">
         <span class="pill green"><span class="dot"></span> ${tierLabel}</span>
         <span class="pill sky" id="badge-epoch">Solana Mainnet: Syncing...</span>
-        <a class="pill" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener" style="text-decoration:none;color:#a3e635">Powered by CoinGecko API ↗</a>
+        <a class="pill" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener" style="text-decoration:none;color:#365314;background:#f7fee7;border-color:#bef264">Powered by CoinGecko API ↗</a>
         <button class="btn primary" id="btn-connect-wallet">Connect Phantom / Solflare</button>
       </div>
     </header>
@@ -185,6 +201,20 @@ export function renderHomeHtml({ origin = "", apiTier = "coingecko-pro" } = {}) 
       <div class="stat"><div class="lbl">7D Leading Narrative</div><div class="val">—</div><div class="sub">Ecosystem Rotation</div></div>
       <div class="stat"><div class="lbl">DEX Survival (&ge;$25K)</div><div class="val">—</div><div class="sub">Live Pool Cohort</div></div>
     </div>
+
+    <!-- Module 0 (v6.0 APEX): Live Solana Sector Rotation Heatmap -->
+    <section class="card" id="sec-heatmap" style="border-top:3px solid #b45309">
+      <div class="card-hd">
+        <div>
+          <h2>Live Solana Sector Rotation Heatmap (DeFi · AI · DePIN · Meme · LSTs — 7D Capital Flow)</h2>
+          <div class="hint">Cap-weighted 7D rotation, Vol/MCap velocity &amp; green breadth computed live from CoinGecko Pro Ecosystem API.</div>
+        </div>
+        <span class="pill green" id="heatmap-updated">Live CoinGecko Pro Feed</span>
+      </div>
+      <div id="sector-heatmap" class="heatmap-grid">
+        <div class="hmtile"><div class="ht-name">Loading live CoinGecko sector heatmap...</div></div>
+      </div>
+    </section>
 
     <!-- Module 1: Corporate SOL Treasury Stress Monitor -->
     <section class="card" id="sec-treasury">
@@ -446,14 +476,27 @@ export function renderHomeHtml({ origin = "", apiTier = "coingecko-pro" } = {}) 
             const fill = pct >= 0 ? "#10b981" : "#f43f5e";
             return (
               '<circle cx="12" cy="' + (y + 11) + '" r="4.5" fill="' + esc(s.color) + '" />' +
-              '<text x="24" y="' + (y + 15) + '" fill="#f8fafc" font-size="12" font-weight="700" font-family="system-ui,sans-serif">' + esc(s.name) + "</text>" +
-              '<text x="24" y="' + (y + 28) + '" fill="#94a3b8" font-size="10" font-family="monospace">' + fmtUsd(s.marketCapUsd) + " · Vel " + s.velocityPct + "% · " + s.breadth7dPct + "% green</text>" +
-              '<rect x="' + x + '" y="' + (y + 3) + '" width="' + w + '" height="18" rx="4" fill="' + fill + '" />' +
-              '<text x="475" y="' + (y + 15) + '" fill="' + (pct >= 0 ? "#6ee7b7" : "#fda4af") + '" font-size="12" font-weight="800" font-family="monospace">' + (pct >= 0 ? "+" : "") + pct.toFixed(2) + "%</text>" +
-              '<text x="475" y="' + (y + 28) + '" fill="#94a3b8" font-size="10" font-family="monospace">' + (s.topGainer ? "Top: " + esc(s.topGainer.symbol) + " (" + (s.topGainer.change7dPct >= 0 ? "+" : "") + s.topGainer.change7dPct + "%)" : "") + "</text>"
+              '<text x="24" y="' + (y + 15) + '" fill="#111827" font-size="12" font-weight="700" font-family="system-ui,sans-serif">' + esc(s.name) + "</text>" +
+              '<text x="24" y="' + (y + 28) + '" fill="#57534e" font-size="10" font-family="monospace">' + fmtUsd(s.marketCapUsd) + " · Vel " + s.velocityPct + "% · " + s.breadth7dPct + "% green</text>" +
+              '<rect x="' + x + '" y="' + (y + 3) + '" width="' + w + '" height="18" rx="4" fill="' + (pct >= 0 ? "#047857" : "#be123c") + '" />' +
+              '<text x="475" y="' + (y + 15) + '" fill="' + (pct >= 0 ? "#047857" : "#be123c") + '" font-size="12" font-weight="800" font-family="monospace">' + (pct >= 0 ? "+" : "") + pct.toFixed(2) + "%</text>" +
+              '<text x="475" y="' + (y + 28) + '" fill="#57534e" font-size="10" font-family="monospace">' + (s.topGainer ? "Top: " + esc(s.topGainer.symbol) + " (" + (s.topGainer.change7dPct >= 0 ? "+" : "") + s.topGainer.change7dPct + "%)" : "") + "</text>"
             );
           })
           .join("");
+
+        const hm = document.getElementById("sector-heatmap");
+        if (hm) {
+          hm.innerHTML = secs.map((s) => {
+            const p = Number(s.weightedChange7dPct || 0);
+            return '<div class="hmtile ' + (p >= 0 ? "pos" : "neg") + '">' +
+              '<div class="ht-name">' + esc(s.name) + '</div>' +
+              '<div class="ht-pct">' + (p >= 0 ? "+" : "") + p.toFixed(2) + '% <span style="font-size:11px;font-weight:600">7D</span></div>' +
+              '<div class="ht-meta">MCap ' + fmtUsd(s.marketCapUsd) + ' · Vel ' + s.velocityPct + '%</div>' +
+              '<div class="ht-meta">' + s.breadth7dPct + '% green' + (s.topGainer ? ' · Top: ' + esc(s.topGainer.symbol) : '') + '</div>' +
+              '</div>';
+          }).join("");
+        }
 
         $("narrative-svg-host").innerHTML =
           '<svg viewBox="0 0 ' + W + " " + H + '" style="width:100%;height:auto;display:block">' +
@@ -527,8 +570,8 @@ export function renderHomeHtml({ origin = "", apiTier = "coingecko-pro" } = {}) 
         $("pulse-ribbon").innerHTML =
           '<div class="stat"><div class="lbl">SOL Spot &amp; 7D</div><div class="val">$' + sol.priceUsd.toFixed(2) + '</div><div class="sub ' + (sol.change7dPct >= 0 ? "up" : "dn") + '">24h ' + (sol.change24hPct >= 0 ? "+" : "") + sol.change24hPct + "% · 7d " + (sol.change7dPct >= 0 ? "+" : "") + sol.change7dPct + "%</div></div>" +
           '<div class="stat"><div class="lbl">Live Mainnet Non-Vote TPS</div><div class="val" style="color:var(--sky)">' + (net.avgNonVoteTps ? net.avgNonVoteTps.toLocaleString("en-US") : "—") + '</div><div class="sub">Slot #' + (net.absoluteSlot ? net.absoluteSlot.toLocaleString("en-US") : "—") + (d.editorial.mcapPerTps ? " · " + fmtUsd(d.editorial.mcapPerTps) + "/TPS" : "") + "</div></div>" +
-          '<div class="stat"><div class="lbl">Public SOL Treasuries</div><div class="val" style="color:#6ee7b7">' + (t.totalHoldingsSol / 1e6).toFixed(2) + 'M SOL</div><div class="sub">' + fmtUsd(t.totalValueUsd) + " across " + t.companyCount + " firms (" + t.marketCapDominancePct + "% supply)</div></div>" +
-          '<div class="stat"><div class="lbl">7D Leading Narrative</div><div class="val" style="font-size:15px;color:#fcd34d">' + esc(lead ? lead.name : "—") + '</div><div class="sub">' + (lead ? (lead.weightedChange7dPct >= 0 ? "+" : "") + lead.weightedChange7dPct + "% 7D · Vel " + lead.velocityPct + "%" : "") + "</div></div>" +
+          '<div class="stat"><div class="lbl">Public SOL Treasuries</div><div class="val" style="color:#047857">' + (t.totalHoldingsSol / 1e6).toFixed(2) + 'M SOL</div><div class="sub">' + fmtUsd(t.totalValueUsd) + " across " + t.companyCount + " firms (" + t.marketCapDominancePct + "% supply)</div></div>" +
+          '<div class="stat"><div class="lbl">7D Leading Narrative</div><div class="val" style="font-size:15px;color:#b45309">' + esc(lead ? lead.name : "—") + '</div><div class="sub">' + (lead ? (lead.weightedChange7dPct >= 0 ? "+" : "") + lead.weightedChange7dPct + "% 7D · Vel " + lead.velocityPct + "%" : "") + "</div></div>" +
           '<div class="stat"><div class="lbl">DEX Survival (&ge;$25K TVL)</div><div class="val">' + d.survival.overallSurvival25kPct + '%</div><div class="sub">' + d.survival.overallTwoSidedPct + "% two-sided across " + d.survival.sampledPools + " live pools</div></div>";
 
         $("badge-hhi").textContent = "HHI " + t.hhi + " (" + t.concentrationGrade.replace(/_/g, " ") + ")";
@@ -557,7 +600,7 @@ export function renderHomeHtml({ origin = "", apiTier = "coingecko-pro" } = {}) 
             "<tr>" +
             "<td><strong>" + esc(v.dexName) + "</strong></td>" +
             '<td class="num">' + v.poolCount + "</td>" +
-            '<td class="num" style="color:' + (v.survivalRatePct >= 70 ? "#6ee7b7" : "#fcd34d") + '">' + v.survivalRatePct.toFixed(0) + "%</td>" +
+            '<td class="num" style="color:' + (v.survivalRatePct >= 70 ? "#047857" : "#b45309") + ';font-weight:700">' + v.survivalRatePct.toFixed(0) + "%</td>" +
             '<td class="num">' + v.twoSidedRatePct.toFixed(0) + "%</td>" +
             '<td class="num">' + fmtUsd(v.medianReserveUsd) + "</td>" +
             "</tr>"

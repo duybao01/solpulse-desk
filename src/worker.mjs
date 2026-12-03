@@ -63,7 +63,7 @@ export default {
         return jsonRes({
           ok: true,
           service: "solpulse-desk",
-          version: "3.0.0",
+          version: "6.0.0",
           apiTier: getApiTier(env),
           attribution: "Powered by CoinGecko API (https://www.coingecko.com/en/api)",
           embeds: ["/embed/treasury.svg", "/embed/narratives.svg", "/embed/pulse.svg", "/embed/token.svg?id=solana"],
